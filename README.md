@@ -1,6 +1,6 @@
 # Mohammed Aariz
 
-### Full-Stack Developer • F1 Enthusiast • Human
+### Full-Stack Developer • F1 Enthusiast 
 
 Building futuristic, interactive, and performance-driven digital experiences with modern web technologies.
 
