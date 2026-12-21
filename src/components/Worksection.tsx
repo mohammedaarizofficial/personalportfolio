@@ -1,79 +1,52 @@
 import theDaily from "../assets/Thedaily.webp";
 import financeTracker from "../assets/FinanceTracker.png";
 import aperture from "../assets/Aperture.webp";
-import {lazy, Suspense} from "react";
-import { useEffect } from "react";
-import { initFlowbite } from "flowbite";
+import { ArrowUpRight } from "lucide-react";
+import Projectcard from "./Projectcard";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
 
-const Projectcard = lazy(()=>import("./Projectcard"));
+const PROJECTS = [
+  { image: theDaily, title: "The Daily.", description: "Everyday news app", link: "https://newsapp-three-zeta.vercel.app/" },
+  { image: financeTracker, title: "FinanceTracker", description: "Track money daily", link: "https://financetracker-wine.vercel.app/" },
+  { image: aperture, title: "Aperture", description: "Real-time chat app", link: "https://chattoday-theta.vercel.app/" },
+];
 
-function Worksection(){
+function Worksection() {
+  return (
+    <section id="work" className="bg-carbon py-24 text-snow md:py-32">
+      <div className="container-page">
+        <Reveal>
+          <SectionHeading index="S1" label="Selected work" title="Work" tone="dark" />
+        </Reveal>
 
-    useEffect(() => {
-        initFlowbite();
-    }, []);
-
-    return(
-        <div className="flex flex-col justify-items-center text-[clamp(1.5rem,2vw,4rem)] mt-9" id="work">
-            <div className="font-heading text-[clamp(1.25rem,4.5vw,10rem)] font-medium text-center">WORK</div>
-            <div className="hidden sm:flex justify-evenly justify-items-center flex-wrap lg:pt-[100px] mx-7 sm:mx-9 md:gap-8">
-                <Suspense fallback={<div>Loading...</div>}>
-                    <Projectcard image={theDaily} title="The Daily." description="Everday NewsApp" link="https://newsapp-three-zeta.vercel.app/"/>
-                </Suspense>
-                <Suspense fallback={<div>Loading...</div>}>
-                    <Projectcard image={financeTracker} title="FinanceTracker" description="Track Money Daily" link="https://financetracker-wine.vercel.app/"/>
-                </Suspense>
-                <div className="flex justify-center lg:flex-none">
-                    <Suspense fallback={<div>Loading...</div>}>
-                        <Projectcard image={aperture} title="Aperture" description="Real-time Chat App" link="https://chattoday-theta.vercel.app/"/>
-                    </Suspense>    
-                </div>
-            </div>
-
-
-            <div id="default-carousel" className="relative w-full sm:hidden px-5 my-8" data-carousel="slide">
-
-                <div className="relative aspect-video overflow-hidden rounded-lg shadow-card px-3">
-                    {/* <!-- Item 1 --> */}
-                    <div className="duration-700 ease-in-out" data-carousel-item="active">
-                        <img src={theDaily} className="absolute inset-0 w-full h-full object-cover -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="..." />
-                    </div>
-                    {/* <!-- Item 2 --> */}
-                    <div className="duration-700 ease-in-out" data-carousel-item>
-                        <img src={financeTracker} className="absolute inset-0 w-full h-full object-cover -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="..." />
-                    </div>
-                    {/* <!-- Item 3 --> */}
-                    <div className="duration-700 ease-in-out" data-carousel-item>
-                        <img src={aperture} className="absolute inset-0 w-full h-full object-cover -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="..." />
-                    </div>
-                </div>
-                {/* <!-- Slider indicators --> */}
-                <div className="absolute z-30 flex -translate-x-1/2 bottom-4 left-1/2 space-x-3 rtl:space-x-reverse">
-                    <button type="button" className="w-3 h-3 rounded-base" aria-current="true" aria-label="Slide 1" data-carousel-slide-to="0"></button>
-                    <button type="button" className="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 2" data-carousel-slide-to="1"></button>
-                    <button type="button" className="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 3" data-carousel-slide-to="2"></button>
-                </div>
-                {/* <!-- Slider controls --> */}
-                <button type="button" className="absolute top-0 inset-s-0 z-30 flex items-center justify-center h-full px-6 cursor-pointer group focus:outline-none" data-carousel-prev>
-                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
-                        <svg className="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 19-7-7 7-7"/></svg>
-                        <span className="sr-only">Previous</span>
-                    </span>
-                </button>
-                <button type="button" className="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-6 cursor-pointer group focus:outline-none" data-carousel-next>
-                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
-                        <svg className="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m9 5 7 7-7 7"/></svg>
-                        <span className="sr-only">Next</span>
-                    </span>
-                </button>
-            </div>
-
-            <div className="font-heading text-center text-[clamp(0.625rem,3vw,6rem)] xs:leading-[25px] lg:text-nav-item  px-3 lg:px-7">
-                There are many other projects done by me, But these projects focus mainly on the stack which I work on and built End-to-End by me. Head on to my GitHub profile to find more projects done by 
-                <a href="https://github.com/mohammedaarizofficial" target="_blank" className="underline text-blue-600"> me.</a>
-            </div>
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {PROJECTS.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.08} className="md:last:col-span-2 lg:last:col-span-1">
+              <Projectcard {...p} index={`0${i + 1}`} />
+            </Reveal>
+          ))}
         </div>
-    )
+
+        <Reveal className="mt-14 flex flex-col gap-6 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-[60ch] text-base leading-relaxed text-snow-2">
+            There are many other projects, but these focus on the stack I work with and were built end to end by me.
+            Find more on my GitHub profile.
+          </p>
+          <a
+            href="https://github.com/mohammedaarizofficial"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-snow px-6 font-medium text-carbon
+            transition-[background-color,color,transform] duration-200 hover:bg-signal hover:text-white active:scale-[0.97] md:self-auto"
+          >
+            GitHub profile
+            <ArrowUpRight size={16} strokeWidth={1.5} />
+          </a>
+        </Reveal>
+      </div>
+    </section>
+  );
 }
 
 export default Worksection;

@@ -1,64 +1,66 @@
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import insta from "../assets/instagram-fill.png";
-import linkedin from "../assets/linkedin-fill.png";
-import github from "../assets/github.png";
-import mail from "../assets/mail.png";
+import type { ComponentType, SVGProps } from "react";
+import { Mail, ArrowUpRight } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { GithubIcon, InstagramIcon, LinkedinIcon } from "./Icons";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
 
-function Footer(){
-    return(
-        <div className="grid grid-cols-2 items-center shadow-footer justify-around py-2 mt-[50px]" id="contact">
-            <div className="font-heading text-[clamp(1rem,4.5vw,10rem)] lg:text-hero-sub font-medium justify-self-start pl-[3vw]">CONTACT ME@</div>
-            <div className="flex justify-self-end items-center pr-[3vw] gap-[3vw] justify-center content-center">
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://www.instagram.com/mohd.aarizzz/?hl=en" target="_blank" className="cursor-pointer">
-                            <img src={insta} alt="instagram" loading="lazy" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Instagram
-                    </TooltipContent>
-                </Tooltip>
+type IconType = ComponentType<SVGProps<SVGSVGElement> & { size?: number }>;
 
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="mailto:mohd.aariz.official@gmail.com" target="_blank" className="cursor-pointer">
-                            <img src={mail} alt="mail to Mohammed Aariz" loading="lazy" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        LinkedIn
-                    </TooltipContent>
-                </Tooltip>
+const LINKS: { name: string; href: string; Icon: IconType; handle: string; external?: boolean }[] = [
+  { name: "Email", href: "mailto:mohd.aariz.official@gmail.com", Icon: Mail as IconType, handle: "mohd.aariz.official@gmail.com" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/mohammedaariz/", Icon: LinkedinIcon, handle: "in/mohammedaariz", external: true },
+  { name: "GitHub", href: "https://github.com/mohammedaarizofficial", Icon: GithubIcon, handle: "mohammedaarizofficial", external: true },
+  { name: "Instagram", href: "https://www.instagram.com/mohd.aarizzz/?hl=en", Icon: InstagramIcon, handle: "@mohd.aarizzz", external: true },
+];
 
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://www.linkedin.com/in/mohammedaariz/" target="_blank" className="cursor-pointer">
-                            <img src={linkedin} alt="LinkedIn" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]" loading="lazy"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Mail
-                    </TooltipContent>
-                </Tooltip>
+function Footer() {
+  return (
+    <footer id="contact" className="bg-carbon text-snow">
+      <div className="container-page pb-10 pt-24 md:pt-32">
+        <Reveal>
+          <SectionHeading index="S3" label="Contact" title={<>Contact me</>} tone="dark" />
+        </Reveal>
 
+        <Reveal delay={0.08} className="mt-14">
+          <ul className="border-t border-white/10">
+            {LINKS.map(({ name, href, Icon, handle, external }) => (
+              <li key={name} className="border-b border-white/10">
                 <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://github.com/mohammedaarizofficial" target="_blank" className="cursor-pointer w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]">
-                            <img src={github} alt="Github" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"loading="lazy"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Github
-                    </TooltipContent>
+                  <TooltipTrigger asChild>
+                    <a
+                      href={href}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="group flex items-center gap-4 py-6 transition-colors duration-200 hover:text-signal-soft md:gap-8 md:py-8"
+                    >
+                      <Icon size={22} strokeWidth={1.5} className="shrink-0 text-snow-3 transition-colors group-hover:text-signal-soft" />
+                      <span className="text-[clamp(1.5rem,3.6vw,2.75rem)] font-medium tracking-[-0.025em]">{name}</span>
+                      <span className="label ml-auto hidden text-snow-3 sm:block">{handle}</span>
+                      <ArrowUpRight
+                        size={24}
+                        strokeWidth={1.5}
+                        className="ml-auto shrink-0 text-snow-3 transition-[transform,color] duration-300 ease-out-quart group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-signal-soft sm:ml-0"
+                      />
+                    </a>
+                  </TooltipTrigger>
+                  <TooltipContent className="rounded-md bg-snow px-3 py-1.5 text-sm text-carbon" arrowClassName="bg-snow fill-snow">
+                    {name}
+                  </TooltipContent>
                 </Tooltip>
-            </div>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <div className="label mt-16 flex flex-col justify-between gap-2 text-snow-3 sm:flex-row">
+          <span>© {new Date().getFullYear()} Mohammed Aariz</span>
+          <a href="#home" className="transition-colors hover:text-snow">
+            Back to top
+          </a>
         </div>
-    )
+      </div>
+    </footer>
+  );
 }
 
 export default Footer;

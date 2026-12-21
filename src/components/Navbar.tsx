@@ -1,40 +1,91 @@
+import { useEffect, useState } from "react";
+import { Menu } from "lucide-react";
+import { Download } from "lucide-react";
 import Button from "./Button";
 import logo from "../assets/logo.png";
-import sidebarToggle from "../assets/three-line-horizontal.png";
+import { NAV_LINKS } from "./navLinks";
 import { useSidebar } from "@/context/SidebarContext";
 
+function Navbar() {
+  const { setSidebarToggle } = useSidebar();
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("home");
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-function Navbar(){
+  useEffect(() => {
+    const onScroll = () => {
+      const probe = window.scrollY + window.innerHeight * 0.35;
+      let current = NAV_LINKS[0].id;
+      for (const { id } of NAV_LINKS) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= probe) current = id;
+      }
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+        current = NAV_LINKS[NAV_LINKS.length - 1].id;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
-    const {setSidebarToggle} = useSidebar();
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-30 transition-[background-color,border-color] duration-300 border-b
+      ${scrolled ? "bg-paper/95 backdrop-blur-sm border-ink/10" : "bg-paper border-transparent"}`}
+    >
+      <div className="container-page flex h-16 items-center justify-between">
+        <a href="#home" className="flex items-center gap-2.5" aria-label="Aariz, home">
+          <img src={logo} alt="" className="h-7 w-auto" />
+          <span className="text-lg font-semibold tracking-[0.02em]">AARIZ</span>
+        </a>
 
-    return(
-        <div className="grid grid-cols-2 p-2 items-center content-center justify-center w-full shadow-navbar
-        sm:grid-cols-[auto_1fr_auto] " id="home">
-            <div className="flex flex-row justify-self-start items-center cursor-pointer">
-                <img src={logo} alt="Logo" className="
-                w-[10vw] h-[7.5vw] lg:pl-[5px]"/>
-                <div className="text-[clamp(1rem,4.5vw,10rem)] font-nav-title text-center font-semibold">AARIZ</div>
-            </div>
-            <div className="hidden flex-row justify-center gap-[6vw]
-            sm:flex ">
-                <a href="#home" className="text-[clamp(0.625rem,2vw,1.5rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">home</a>
-                <a href="#work" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">work</a>
-                <a href="#aboutme" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">about me</a>
-                <a href="#contact" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">contact</a>
-            </div>
-            <div className="justify-self-end pr-2 items-center
-            flex gap-2">
-                <Button 
-                    variant="primary"
-                    content="Resume"
-                />
-                <img src={sidebarToggle} alt="sidebar toggle" className="sm:hidden cursor-pointer" width="20px" height="13px"
-                onClick={()=>setSidebarToggle(true)}/>
-            </div>
+        <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+          {NAV_LINKS.map((l) => (
+            <a
+              key={l.id}
+              href={l.href}
+              aria-current={active === l.id ? "page" : undefined}
+              className={`relative px-4 py-2 text-[0.9375rem] transition-colors duration-200
+                ${active === l.id ? "text-ink" : "text-ink-2 hover:text-ink"}`}
+            >
+              {l.label}
+              <span
+                className={`absolute left-4 right-4 -bottom-0.5 h-0.5 rounded-full bg-signal origin-left transition-transform duration-300 ease-out-quart
+                ${active === l.id ? "scale-x-100" : "scale-x-0"}`}
+              />
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Button href="/MohammedAarizResumeCommon.pdf" download size="sm" variant="outline">
+            <Download size={16} strokeWidth={1.5} />
+            Resume
+          </Button>
+          <button
+            type="button"
+            aria-label="Open menu"
+            onClick={() => setSidebarToggle(true)}
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-ink/5 transition-colors"
+          >
+            <Menu size={22} strokeWidth={1.5} />
+          </button>
         </div>
-    )
+      </div>
+    </header>
+  );
 }
 
 export default Navbar;
