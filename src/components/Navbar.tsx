@@ -1,40 +1,49 @@
+import { Menu } from "lucide-react";
 import Button from "./Button";
-import logo from "../assets/logo.png";
-import sidebarToggle from "../assets/three-line-horizontal.png";
+import logo from "../assets/logo-mark.png";
+import resume from "../../public/MohammedAarizResumeCommon.pdf";
 import { useSidebar } from "@/context/SidebarContext";
+import { NAV_LINKS } from "@/lib/nav";
 
+function Navbar() {
+    const { setSidebarToggle } = useSidebar();
 
+    return (
+        <header className="sticky top-0 z-30 border-b border-line bg-bg">
+            <div className="wrap flex h-16 items-center justify-between">
+                <a href="#home" className="flex items-center gap-2" aria-label="Aariz, back to top">
+                    <img src={logo} alt="" className="h-5 w-auto" />
+                    <span className="text-lg font-semibold leading-none">Aariz</span>
+                </a>
 
-function Navbar(){
+                <nav className="hidden items-center gap-8 sm:flex" aria-label="Main">
+                    {NAV_LINKS.map((link) => (
+                        <a
+                            key={link.href}
+                            href={link.href}
+                            className="text-[15px] text-ink-2 transition-colors duration-150 ease-out-soft hover:text-ink"
+                        >
+                            {link.label}
+                        </a>
+                    ))}
+                </nav>
 
-    const {setSidebarToggle} = useSidebar();
-
-    return(
-        <div className="grid grid-cols-2 p-2 items-center content-center justify-center w-full shadow-navbar
-        sm:grid-cols-[auto_1fr_auto] " id="home">
-            <div className="flex flex-row justify-self-start items-center cursor-pointer">
-                <img src={logo} alt="Logo" className="
-                w-[10vw] h-[7.5vw] lg:pl-[5px]"/>
-                <div className="text-[clamp(1rem,4.5vw,10rem)] font-nav-title text-center font-semibold">AARIZ</div>
+                <div className="flex items-center gap-2">
+                    <Button variant="secondary" size="sm" href={resume} download>
+                        Resume
+                    </Button>
+                    <button
+                        type="button"
+                        aria-label="Open menu"
+                        onClick={() => setSidebarToggle(true)}
+                        className="flex size-9 items-center justify-center rounded-[10px] text-ink-2 transition-colors duration-150 ease-out-soft hover:bg-raised sm:hidden"
+                    >
+                        <Menu size={18} strokeWidth={1.5} />
+                    </button>
+                </div>
             </div>
-            <div className="hidden flex-row justify-center gap-[6vw]
-            sm:flex ">
-                <a href="#home" className="text-[clamp(0.625rem,2vw,1.5rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">home</a>
-                <a href="#work" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">work</a>
-                <a href="#aboutme" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">about me</a>
-                <a href="#contact" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">contact</a>
-            </div>
-            <div className="justify-self-end pr-2 items-center
-            flex gap-2">
-                <Button 
-                    variant="primary"
-                    content="Resume"
-                />
-                <img src={sidebarToggle} alt="sidebar toggle" className="sm:hidden cursor-pointer" width="20px" height="13px"
-                onClick={()=>setSidebarToggle(true)}/>
-            </div>
-        </div>
-    )
+        </header>
+    );
 }
 
 export default Navbar;

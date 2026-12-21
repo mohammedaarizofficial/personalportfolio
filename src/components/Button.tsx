@@ -1,28 +1,40 @@
-import link from "../assets/square-arrow-out-up-right.png";
-import resume from "../../public/MohammedAarizResumeCommon.pdf";
+import type { ReactNode } from "react";
 
-interface ButtonProps{
-    variant:string
-    content:string
+interface ButtonProps {
+    variant?: "primary" | "secondary";
+    size?: "sm" | "md";
+    href: string;
+    download?: boolean;
+    external?: boolean;
+    children: ReactNode;
 }
 
-function Button({variant,content}:ButtonProps){
-    const variantType = (variant==="primary")?"text-black border-[2px] md:border-[3px] lg:border-[5px] border-black hover:text-white hover:bg-black cursor-pointer transition-all duration-200 ease-in hover:scale-105":" text-white bg-black "
-    if(content==="visit"){
-        return(
-            <div className={`flex rounded-[54px] ${variantType} justify-content-center justify-center items-center lg:gap-1 lg:p-[10px] cursor-pointer px-3`}>
-                <div className={`text-[1.25rem] font-light lg:font-medium `}>
-                    {content}
-                </div>
-                <img src={link} alt="link" className="invert w-[12px] h-[12px] hidden lg:inline" />
-            </div>
-        )
-    }else{
-        return(
-            <a href={resume} download className={`flex justify-center px-[2.5vw] rounded-[54px] cursor-pointer ${variantType} text-center items-center`}>
-                <div className="text-[clamp(0.500rem,2vw,1.5rem)] font-medium">{content}</div></a>
-        )
-    }
+const base =
+    "inline-flex items-center justify-center gap-2 rounded-[10px] font-medium whitespace-nowrap " +
+    "transition-[background-color,border-color,transform] duration-150 ease-out-soft active:scale-[0.98]";
+
+const variants = {
+    primary: "bg-accent text-white hover:bg-accent-hover",
+    secondary: "bg-card text-ink border border-line hover:bg-raised",
+};
+
+const sizes = {
+    sm: "h-9 px-4 text-sm",
+    md: "h-11 px-5 text-[15px]",
+};
+
+function Button({ variant = "primary", size = "md", href, download, external, children }: ButtonProps) {
+    return (
+        <a
+            href={href}
+            download={download}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
+            className={`${base} ${variants[variant]} ${sizes[size]}`}
+        >
+            {children}
+        </a>
+    );
 }
 
 export default Button;

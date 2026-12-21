@@ -1,64 +1,44 @@
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import insta from "../assets/instagram-fill.png";
-import linkedin from "../assets/linkedin-fill.png";
-import github from "../assets/github.png";
-import mail from "../assets/mail.png";
+import { ArrowUpRight } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
-function Footer(){
-    return(
-        <div className="grid grid-cols-2 items-center shadow-footer justify-around py-2 mt-[50px]" id="contact">
-            <div className="font-heading text-[clamp(1rem,4.5vw,10rem)] lg:text-hero-sub font-medium justify-self-start pl-[3vw]">CONTACT ME@</div>
-            <div className="flex justify-self-end items-center pr-[3vw] gap-[3vw] justify-center content-center">
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://www.instagram.com/mohd.aarizzz/?hl=en" target="_blank" className="cursor-pointer">
-                            <img src={insta} alt="instagram" loading="lazy" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Instagram
-                    </TooltipContent>
-                </Tooltip>
+const LINKS = [
+    { label: "Email", href: "mailto:mohd.aariz.official@gmail.com", external: false },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/mohammedaariz/", external: true },
+    { label: "GitHub", href: "https://github.com/mohammedaarizofficial", external: true },
+    { label: "Instagram", href: "https://www.instagram.com/mohd.aarizzz/?hl=en", external: true },
+];
 
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="mailto:mohd.aariz.official@gmail.com" target="_blank" className="cursor-pointer">
-                            <img src={mail} alt="mail to Mohammed Aariz" loading="lazy" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        LinkedIn
-                    </TooltipContent>
-                </Tooltip>
-
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://www.linkedin.com/in/mohammedaariz/" target="_blank" className="cursor-pointer">
-                            <img src={linkedin} alt="LinkedIn" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]" loading="lazy"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Mail
-                    </TooltipContent>
-                </Tooltip>
-
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://github.com/mohammedaarizofficial" target="_blank" className="cursor-pointer w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]">
-                            <img src={github} alt="Github" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"loading="lazy"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Github
-                    </TooltipContent>
-                </Tooltip>
+function Footer() {
+    return (
+        <footer id="contact" className="border-t border-line py-16 sm:py-24">
+            <div className="wrap">
+                <SectionHeading index="03" title="Contact" />
+                <ul className="mt-8 grid gap-x-8 sm:grid-cols-2">
+                    {LINKS.map((link) => (
+                        <li key={link.label}>
+                            <a
+                                href={link.href}
+                                target={link.external ? "_blank" : undefined}
+                                rel={link.external ? "noopener noreferrer" : undefined}
+                                className="group flex h-14 items-center justify-between border-b border-line text-lg transition-colors duration-150 ease-out-soft hover:text-accent"
+                            >
+                                {link.label}
+                                <ArrowUpRight
+                                    size={18}
+                                    strokeWidth={1.5}
+                                    aria-hidden="true"
+                                    className="text-ink-3 transition-colors duration-150 ease-out-soft group-hover:text-accent"
+                                />
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <p className="mt-16 font-mono text-xs text-ink-3">
+                    © {new Date().getFullYear()} Mohammed Aariz
+                </p>
             </div>
-        </div>
-    )
+        </footer>
+    );
 }
 
 export default Footer;
