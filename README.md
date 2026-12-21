@@ -60,18 +60,6 @@ Outside development, I’m inspired by:
 
 # ⚡ Featured Projects
 
-## 🌌 Horizon
-An interactive tourism platform integrating:
-- AR/VR experiences
-- Gamification
-- Dynamic leaderboards
-- Community interaction
-
-### Stack
-React Native • Firebase • Mapbox • Blender • ViroReact
-
----
-
 ## 🧠 Modus Mapping
 An AI-assisted criminal investigation platform designed to help identify criminal connections using:
 - Neo4j graph databases
@@ -92,21 +80,6 @@ A modern expense management application with:
 
 ### Stack
 React • TypeScript • Tailwind • NodeJS • MongoDB
-
----
-
-## 📱 gortiGram
-A social media platform where photos communicate stories.
-
-### Features
-- Authentication
-- Posts
-- Likes & comments
-- Follow system
-- Profile editing
-
-### Stack
-React • Redux Toolkit • Chakra UI • NodeJS • MongoDB
 
 ---
 
