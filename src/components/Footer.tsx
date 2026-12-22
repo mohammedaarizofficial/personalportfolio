@@ -1,64 +1,68 @@
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import insta from "../assets/instagram-fill.png";
-import linkedin from "../assets/linkedin-fill.png";
-import github from "../assets/github.png";
-import mail from "../assets/mail.png";
+import type { ComponentType, SVGProps } from "react";
+import { VStack, HStack } from "@astryxdesign/core/Stack";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Link } from "@astryxdesign/core/Link";
+import { Divider } from "@astryxdesign/core/Divider";
+import { ClickableCard } from "@astryxdesign/core/ClickableCard";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Mail, ArrowUpRight } from "lucide-react";
+import SectionFrame from "./SectionFrame";
+import { GithubIcon, InstagramIcon, LinkedinIcon } from "./Icons";
 
-function Footer(){
-    return(
-        <div className="grid grid-cols-2 items-center shadow-footer justify-around py-2 mt-[50px]" id="contact">
-            <div className="font-heading text-[clamp(1rem,4.5vw,10rem)] lg:text-hero-sub font-medium justify-self-start pl-[3vw]">CONTACT ME@</div>
-            <div className="flex justify-self-end items-center pr-[3vw] gap-[3vw] justify-center content-center">
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://www.instagram.com/mohd.aarizzz/?hl=en" target="_blank" className="cursor-pointer">
-                            <img src={insta} alt="instagram" loading="lazy" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Instagram
-                    </TooltipContent>
-                </Tooltip>
+type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="mailto:mohd.aariz.official@gmail.com" target="_blank" className="cursor-pointer">
-                            <img src={mail} alt="mail to Mohammed Aariz" loading="lazy" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        LinkedIn
-                    </TooltipContent>
-                </Tooltip>
+const LINKS: { name: string; href: string; icon: IconType; handle: string; external?: boolean }[] = [
+  { name: "Email", href: "mailto:mohd.aariz.official@gmail.com", icon: Mail as IconType, handle: "mohd.aariz.official@gmail.com" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/mohammedaariz/", icon: LinkedinIcon, handle: "in/mohammedaariz", external: true },
+  { name: "GitHub", href: "https://github.com/mohammedaarizofficial", icon: GithubIcon, handle: "mohammedaarizofficial", external: true },
+  { name: "Instagram", href: "https://www.instagram.com/mohd.aarizzz/?hl=en", icon: InstagramIcon, handle: "@mohd.aarizzz", external: true },
+];
 
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://www.linkedin.com/in/mohammedaariz/" target="_blank" className="cursor-pointer">
-                            <img src={linkedin} alt="LinkedIn" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]" loading="lazy"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Mail
-                    </TooltipContent>
-                </Tooltip>
+function Footer() {
+  return (
+    <SectionFrame id="contact">
+      <VStack gap={6}>
+        <Heading level={2}>Contact me</Heading>
 
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://github.com/mohammedaarizofficial" target="_blank" className="cursor-pointer w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]">
-                            <img src={github} alt="Github" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"loading="lazy"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Github
-                    </TooltipContent>
-                </Tooltip>
-            </div>
-        </div>
-    )
+        <VStack gap={0}>
+          <Divider />
+          {LINKS.map((l) => (
+            <VStack key={l.name} gap={0}>
+              <ClickableCard
+                label={l.name}
+                href={l.href}
+                variant="transparent"
+                padding={4}
+                {...(l.external ? { target: "_blank" } : {})}
+              >
+                <HStack hAlign="between" vAlign="center" gap={4}>
+                  <HStack gap={4} vAlign="center">
+                    <Icon icon={l.icon} color="secondary" />
+                    <Text type="large" weight="medium">
+                      {l.name}
+                    </Text>
+                  </HStack>
+                  <HStack gap={3} vAlign="center">
+                    <Text color="secondary">{l.handle}</Text>
+                    <Icon icon={ArrowUpRight} color="secondary" />
+                  </HStack>
+                </HStack>
+              </ClickableCard>
+              <Divider />
+            </VStack>
+          ))}
+        </VStack>
+
+        <HStack hAlign="between" gap={3}>
+          <Text type="supporting" color="secondary">
+            © {new Date().getFullYear()} Mohammed Aariz
+          </Text>
+          <Link href="#home">Back to top</Link>
+        </HStack>
+      </VStack>
+    </SectionFrame>
+  );
 }
 
 export default Footer;

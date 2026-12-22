@@ -1,27 +1,58 @@
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+import { Grid } from "@astryxdesign/core/Grid";
+import { VStack, HStack } from "@astryxdesign/core/Stack";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Button } from "@astryxdesign/core/Button";
+import { AspectRatio } from "@astryxdesign/core/AspectRatio";
+import { Tooltip } from "@astryxdesign/core/Tooltip";
+import SectionFrame from "./SectionFrame";
 import profileBanner from "../assets/profileedited.png";
 
-function Hero(){
-    return(
-        <div className="grid grid-cols-[auto_1fr] my-[clamp(10px,5.9vw,8rem)] pl-[clamp(1rem,2.25vw,4rem)] gap-9">
-            <div className="font-heading font-medium text-[clamp(1.25rem,4.5vw,10rem)] mt-9">Myself,<br/>
-                Mohammed Aariz
-                <div className="font-heading font-normal text-[clamp(0.625rem,3vw,6rem)]">Full-stack developer, F1 enthusiast<br/>And Human. Not AI. Human.</div>
-            </div>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                    <img src={profileBanner} alt="profile photo" className="md:hover:scale-105 transition duration-500 ease-in-out"/>
-                </TooltipTrigger>
-                <TooltipContent className="font-heading lg:text-3xl lg:bg-tooltip lg:px-3 lg:py-2 lg:text-white" arrowClassName="lg:bg-tooltip lg:fill-tooltip">
-                    <h1>Hi!</h1>
-                </TooltipContent>
+function Hero() {
+  return (
+    <SectionFrame id="home">
+      <VStack paddingBlock={6}>
+      <Grid columns={{ minWidth: 320, max: 2 }} gap={8} align="center">
+        <VStack gap={6} vAlign="center">
+          <VStack gap={3}>
+            <Text type="label" color="secondary">
+              Full-stack developer
+            </Text>
+            <Heading level={1} type="display-1">
+              Mohammed Aariz
+            </Heading>
+            <Text type="large" color="secondary">
+              Full-stack developer and Formula 1 enthusiast.
+            </Text>
+            <Text color="secondary">
+              I build modern, interactive, performance-driven digital experiences, from real-time chat to finance
+              tracking and news.
+            </Text>
+          </VStack>
+          <HStack gap={3}>
+            <Button label="View work" variant="primary" size="lg" href="#work" />
+            <Button label="Contact" variant="ghost" size="lg" href="#contact" />
+          </HStack>
+        </VStack>
+
+        <VStack hAlign="center">
+          <VStack maxWidth={380} width="100%">
+            <Tooltip content="Hi" placement="above">
+              <AspectRatio ratio={1} shape="ellipse" className="bg-(--color-background-muted)">
+                {/* Cropped to the head and shoulders, inside the photo's own ring. */}
+                <img
+                  src={profileBanner}
+                  alt="Portrait of Mohammed Aariz"
+                  className="absolute -top-[10%] -left-[46%] w-[150%] max-w-none mix-blend-multiply dark:mix-blend-normal"
+                />
+              </AspectRatio>
             </Tooltip>
-        </div>
-    )
+          </VStack>
+        </VStack>
+      </Grid>
+      </VStack>
+    </SectionFrame>
+  );
 }
 
 export default Hero;
