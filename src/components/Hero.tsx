@@ -1,42 +1,58 @@
-import Button from "./Button";
+import { Grid } from "@astryxdesign/core/Grid";
+import { VStack, HStack } from "@astryxdesign/core/Stack";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Button } from "@astryxdesign/core/Button";
+import { AspectRatio } from "@astryxdesign/core/AspectRatio";
+import { Tooltip } from "@astryxdesign/core/Tooltip";
+import SectionFrame from "./SectionFrame";
 import profileBanner from "../assets/profileedited.png";
 
 function Hero() {
-    return (
-        <section id="home" className="flex min-h-[calc(100svh-72px)] flex-col pb-[var(--space-2xl)] pt-[var(--space-lg)]">
-            <div className="container flex flex-1 flex-col gap-[var(--space-xl)]">
-                {/* The field: a blueprint well holding the portrait, cropped inside the photo's own ring */}
-                <div className="well blueprint relative min-h-[16rem] flex-1">
-                    <div
-                        data-slot="portrait"
-                        data-alt="Portrait of Mohammed Aariz"
-                        className="absolute inset-y-[var(--space-lg)] left-1/2 aspect-square -translate-x-1/2 rounded-pill"
-                    >
-                        <img
-                            src={profileBanner}
-                            alt="Portrait of Mohammed Aariz"
-                            fetchPriority="high"
-                            className="!absolute !inset-auto !left-[-46%] !top-[-10%] !h-auto !w-[150%] !max-w-none"
-                        />
-                    </div>
-                </div>
+  return (
+    <SectionFrame id="home">
+      <VStack paddingBlock={6}>
+      <Grid columns={{ minWidth: 320, max: 2 }} gap={8} align="center">
+        <VStack gap={6} vAlign="center">
+          <VStack gap={3}>
+            <Text type="label" color="secondary">
+              Full-stack developer
+            </Text>
+            <Heading level={1} type="display-1">
+              Mohammed Aariz
+            </Heading>
+            <Text type="large" color="secondary">
+              Full-stack developer and Formula 1 enthusiast.
+            </Text>
+            <Text color="secondary">
+              I build modern, interactive, performance-driven digital experiences, from real-time chat to finance
+              tracking and news.
+            </Text>
+          </VStack>
+          <HStack gap={3}>
+            <Button label="View work" variant="primary" size="lg" href="#work" />
+            <Button label="Contact" variant="ghost" size="lg" href="#contact" />
+          </HStack>
+        </VStack>
 
-                {/* The ledge: the head rests at the base */}
-                <div className="grid grid-cols-1 items-end gap-[var(--space-xl)] lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-[var(--gap-columns)]">
-                    <h1 className="max-w-[24ch] text-[length:var(--text-display)]">
-                        mohammed aariz <span className="verb">builds</span> <span className="whitespace-nowrap">full-stack</span> products
-                    </h1>
-                    <div className="flex flex-col gap-[var(--space-lg)]">
-                        <p className="lead text-ink-2">Full-stack developer and F1 enthusiast.</p>
-                        <div className="flex flex-wrap gap-3">
-                            <Button variant="primary" content="view work" href="#work" />
-                            <Button variant="secondary" content="contact" href="#contact" />
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+        <VStack hAlign="center">
+          <VStack maxWidth={380} width="100%">
+            <Tooltip content="Hi" placement="above">
+              <AspectRatio ratio={1} shape="ellipse" className="bg-(--color-background-muted)">
+                {/* Cropped to the head and shoulders, inside the photo's own ring. */}
+                <img
+                  src={profileBanner}
+                  alt="Portrait of Mohammed Aariz"
+                  className="absolute -top-[10%] -left-[46%] w-[150%] max-w-none mix-blend-multiply dark:mix-blend-normal"
+                />
+              </AspectRatio>
+            </Tooltip>
+          </VStack>
+        </VStack>
+      </Grid>
+      </VStack>
+    </SectionFrame>
+  );
 }
 
 export default Hero;
