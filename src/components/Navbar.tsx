@@ -1,40 +1,40 @@
 import Button from "./Button";
 import logo from "../assets/logo.png";
-import sidebarToggle from "../assets/three-line-horizontal.png";
+import { Menu } from "lucide-react";
 import { useSidebar } from "@/context/SidebarContext";
 
+function Navbar() {
+    const { setSidebarToggle } = useSidebar();
 
+    return (
+        <header className="sticky top-0 z-sticky-nav border-b border-rule bg-paper">
+            <div className="container flex h-[72px] items-center justify-between gap-6">
+                <a href="#home" className="flex items-center gap-3 no-underline" aria-label="Aariz, home">
+                    <img src={logo} alt="" className="h-7 w-auto invert" />
+                    <span className="font-display text-2xl leading-none lowercase">aariz</span>
+                </a>
 
-function Navbar(){
+                <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+                    <a href="#home" className="link-line text-sm text-ink-2">home</a>
+                    <a href="#work" className="link-line text-sm text-ink-2">work</a>
+                    <a href="#aboutme" className="link-line text-sm text-ink-2">about me</a>
+                    <a href="#contact" className="link-line text-sm text-ink-2">contact</a>
+                </nav>
 
-    const {setSidebarToggle} = useSidebar();
-
-    return(
-        <div className="grid grid-cols-2 p-2 items-center content-center justify-center w-full shadow-navbar
-        sm:grid-cols-[auto_1fr_auto] " id="home">
-            <div className="flex flex-row justify-self-start items-center cursor-pointer">
-                <img src={logo} alt="Logo" className="
-                w-[10vw] h-[7.5vw] lg:pl-[5px]"/>
-                <div className="text-[clamp(1rem,4.5vw,10rem)] font-nav-title text-center font-semibold">AARIZ</div>
+                <div className="flex items-center gap-3">
+                    <Button variant="secondary" content="resume" small />
+                    <button
+                        type="button"
+                        aria-label="Open menu"
+                        onClick={()=>setSidebarToggle(true)}
+                        className="inline-flex h-12 w-12 items-center justify-center rounded-pill text-ink transition-colors duration-[220ms] hover:bg-paper-2 active:bg-paper-3 md:hidden"
+                    >
+                        <Menu size={22} strokeWidth={1.5} aria-hidden="true" />
+                    </button>
+                </div>
             </div>
-            <div className="hidden flex-row justify-center gap-[6vw]
-            sm:flex ">
-                <a href="#home" className="text-[clamp(0.625rem,2vw,1.5rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">home</a>
-                <a href="#work" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">work</a>
-                <a href="#aboutme" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">about me</a>
-                <a href="#contact" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">contact</a>
-            </div>
-            <div className="justify-self-end pr-2 items-center
-            flex gap-2">
-                <Button 
-                    variant="primary"
-                    content="Resume"
-                />
-                <img src={sidebarToggle} alt="sidebar toggle" className="sm:hidden cursor-pointer" width="20px" height="13px"
-                onClick={()=>setSidebarToggle(true)}/>
-            </div>
-        </div>
-    )
+        </header>
+    );
 }
 
 export default Navbar;
