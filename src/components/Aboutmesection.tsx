@@ -1,50 +1,113 @@
-import adnoc from "../assets/adnocinternship.jpg";
-import sharjah from "../assets/MHREinternship.png";
-import reactBasics from "../assets/reactbasicscert.png";
-import intro from "../assets/Introtofrontendcert.png";
-import programming from "../assets/programmingwithjscert.png";
-import EmblaCarousel from "./EmblaCarousel";
-import type { EmblaOptionsType } from 'embla-carousel'
+import { useRef, useState } from "react";
+import { certificates, internships, type Document } from "../data";
 
-const OPTIONS: EmblaOptionsType = { loop:true ,axis: 'y' }
-const SLIDES = [
-    adnoc, sharjah, reactBasics, intro, programming
-];
+function DocumentList({
+  heading,
+  items,
+  onOpen,
+}: {
+  heading: string;
+  items: Document[];
+  onOpen: (doc: Document) => void;
+}) {
+  return (
+    <section>
+      <h3 className="text-base font-semibold text-ash">{heading}</h3>
+      <ul className="mt-3">
+        {items.map((doc) => (
+          <li key={doc.title} className="border-t border-line first:border-t-0">
+            <button
+              type="button"
+              onClick={() => onOpen(doc)}
+              className="group flex w-full cursor-pointer items-center gap-4 py-3 text-left"
+            >
+              <img
+                src={doc.image}
+                alt=""
+                loading="lazy"
+                className="h-12 w-16 shrink-0 rounded-sm border border-line bg-white object-cover object-top"
+              />
+              <span className="flex-1 text-lg font-medium leading-snug group-hover:text-flag">
+                {doc.title}
+              </span>
+              <span className="text-sm text-ash">View</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
-function Aboutmesection(){
-    return(
-        <div className="flex flex-col lg:gap-[10px] items-center mt-[40px]" id="aboutme">
-            <div className="font-heading text-[clamp(1.25rem,4.5vw,10rem)] mb-6">
-                ABOUT ME
-            </div>
-            <div className="grid grid-cols-2 relative">
-                <div className="relative hidden xl:block">
-                    <img src={adnoc} alt="Adnoc internship" loading="lazy" className="absolute border w-[58px] h-[75.82px] top-[142px] left-[12px] lg:w-[350px] lg:h-[304px] lg:top-[280px] lg:left-[20px] lg:border-2 lg:border-primary z-10 lg:hover:z-50 lg:hover:scale-180 lg:transition-all lg:duration-300 lg:ease-in-out lg:will-change-transform lg:hover:translate-x-[160px] lg:hover:-translate-y-[100px] cursor-pointer"/>
+function Aboutmesection() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [selected, setSelected] = useState<Document | null>(null);
 
-                    <img src={intro} alt="Introduction to front-end Certificate" width="252" height="196" loading="lazy"
-                    className="absolute border w-[47px] h-[37px] top-[88px] left-[6px] lg:w-[252px] lg:h-[196px] lg:top-[55px] lg:left-[96px] lg:border-2 z-0 lg:border-primary lg:hover:z-50 lg:hover:scale-250 lg:hover:translate-x-[140px] lg:hover:translate-y-[200px] lg:transition-all lg:duration-300 lg:ease-in-out lg:will-change-transform cursor-pointer"/>
+  const open = (doc: Document) => {
+    setSelected(doc);
+    dialogRef.current?.showModal();
+  };
 
-                    <img src={sharjah} alt="Ministry of Human Resources and Emiratisation internship" loading="lazy"
-                    className="absolute border w-[84px] h-[118px] top-[70px] left-[91px] lg:w-[297px] lg:h-[420px] lg:top-[55px] lg:left-[406px] lg:border-2 z-10 lg:border-primary lg:hover:z-50 lg:hover:scale-150 lg:hover:-translate-x-[160px] lg:hover:translate-y-[70px]
-                    lg:transition-all lg:duration-300 lg:ease-in lg:will-change-transform cursor-pointer"/>
+  return (
+    <section id="about" className="frame py-20 md:py-28">
+      <h2 className="section-title">About</h2>
 
-                    <img src={programming} alt="Programming with JavaScript Certificate" loading="lazy"
-                    className="absolute border w-[68px] h-[53px] top-[115px] left-[47px] lg:w-[209px] lg:h-[162px] lg:top-[200px] lg:left-[303px] lg:border-2 lg:border-primary lg:hover:z-50 lg:hover:scale-300 lg:transition-all lg:duration-300 lg:ease-in-out lg:will-change-transform lg:hover:-translate-x-[50px] lg:hover:translate-y-[50px] cursor-pointer"/>
-
-                    <img src={reactBasics} alt="React Basics Certificate" loading="lazy"
-                    className="absolute border w-[97px] h-[75px] top-[182px] left-[40px] lg:w-[347px] lg:h-[267px] lg:top-[430px] lg:left-[250px] lg:border-2 z-0 lg:border-primary lg:hover:z-50 lg:hover:scale-180 lg:hover:-translate-x-[50px] lg:hover:-translate-y-[240px] lg:transition-all lg:duration-300 lg:ease-in-out lg:will-change-transform cursor-pointer"/>
-                </div>
-                <EmblaCarousel slides={SLIDES} options={OPTIONS}/>
-                <div className="font-heading text-[clamp(0.490rem,2vw,4rem)] leading-[clamp(0.8rem,3.5vw,2.6rem)] font-normal text-center pr-1">I’m a Full-Stack Developer focused on building modern, interactive, and performance-driven digital experiences.<br/><br/>
-
-From real-time chat platforms to finance trackers and news applications, I enjoy creating products that combine clean design with practical functionality.<br/><br/>
-
-My experience includes developing internal software solutions and RESTful APIs during internships at ADNOC and the Ministry of Human Resources and Emiratisation in the UAE.<br/><br/>
-
-Outside development, I’m deeply inspired by Formula 1, fast-paced innovation, and futuristic interface design.</div>
-            </div>
+      <div className="mt-12 grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-20">
+        <div className="max-w-[34rem] space-y-6 font-text text-[1.3rem] leading-[1.7]">
+          <p>
+            I’m a full-stack developer focused on building modern, interactive, performance-driven
+            apps.
+          </p>
+          <p>
+            From real-time chat platforms to finance trackers and news apps, I like making products
+            that pair clean design with practical features.
+          </p>
+          <p>
+            I’ve built internal software and RESTful APIs during internships at ADNOC and the
+            Ministry of Human Resources and Emiratisation in the UAE.
+          </p>
+          <p>
+            Away from the keyboard, I follow Formula 1, fast-moving innovation and futuristic
+            interface design.
+          </p>
         </div>
-    )
+
+        <div className="space-y-10">
+          <DocumentList heading="Internships" items={internships} onOpen={open} />
+          <DocumentList heading="Certificates" items={certificates} onOpen={open} />
+        </div>
+      </div>
+
+      <dialog
+        ref={dialogRef}
+        aria-label={selected?.title ?? "Document"}
+        onClick={(event) => {
+          if (event.target === dialogRef.current) dialogRef.current?.close();
+        }}
+        className="m-auto max-h-[92dvh] max-w-[min(92vw,64rem)] rounded-md bg-paper p-3 backdrop:bg-tarmac/70"
+      >
+        {selected && (
+          <>
+            <img
+              src={selected.image}
+              alt={selected.title}
+              className="block max-h-[78dvh] w-auto max-w-full object-contain"
+            />
+            <p className="mt-3 flex items-center justify-between gap-4">
+              <span className="font-medium">{selected.title}</span>
+              <button
+                type="button"
+                onClick={() => dialogRef.current?.close()}
+                className="button button-outline cursor-pointer !px-4 !py-2"
+              >
+                Close
+              </button>
+            </p>
+          </>
+        )}
+      </dialog>
+    </section>
+  );
 }
 
 export default Aboutmesection;

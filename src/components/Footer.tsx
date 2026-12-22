@@ -1,64 +1,48 @@
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import insta from "../assets/instagram-fill.png";
-import linkedin from "../assets/linkedin-fill.png";
-import github from "../assets/github.png";
-import mail from "../assets/mail.png";
+import { links } from "../data";
 
-function Footer(){
-    return(
-        <div className="grid grid-cols-2 items-center shadow-footer justify-around py-2 mt-[50px]" id="contact">
-            <div className="font-heading text-[clamp(1rem,4.5vw,10rem)] lg:text-hero-sub font-medium justify-self-start pl-[3vw]">CONTACT ME@</div>
-            <div className="flex justify-self-end items-center pr-[3vw] gap-[3vw] justify-center content-center">
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://www.instagram.com/mohd.aarizzz/?hl=en" target="_blank" className="cursor-pointer">
-                            <img src={insta} alt="instagram" loading="lazy" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Instagram
-                    </TooltipContent>
-                </Tooltip>
+const SOCIAL = [
+  { label: "GitHub", href: links.github },
+  { label: "LinkedIn", href: links.linkedin },
+  { label: "Instagram", href: links.instagram },
+];
 
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="mailto:mohd.aariz.official@gmail.com" target="_blank" className="cursor-pointer">
-                            <img src={mail} alt="mail to Mohammed Aariz" loading="lazy" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        LinkedIn
-                    </TooltipContent>
-                </Tooltip>
+function Footer() {
+  return (
+    <footer id="contact" className="on-dark bg-tarmac text-paper">
+      <div className="frame py-20 md:py-28">
+        <h2 className="section-title">Contact</h2>
+        <p className="mt-6 max-w-md font-text text-xl text-ash-soft">
+          Have a project or a role in mind? Email me and I’ll reply within a couple of days.
+        </p>
 
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://www.linkedin.com/in/mohammedaariz/" target="_blank" className="cursor-pointer">
-                            <img src={linkedin} alt="LinkedIn" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]" loading="lazy"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Mail
-                    </TooltipContent>
-                </Tooltip>
+        <a
+          href={`mailto:${links.email}`}
+          className="mt-10 block text-[clamp(1.2rem,4.4vw,3.75rem)] font-semibold leading-tight [overflow-wrap:anywhere] [font-variation-settings:'wdth'_110] hover:text-flag-soft"
+        >
+          {links.email}
+        </a>
 
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <a href="https://github.com/mohammedaarizofficial" target="_blank" className="cursor-pointer w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]">
-                            <img src={github} alt="Github" className="w-[clamp(1rem,3vw,2rem)] h-[clamp(1rem,3vw,2rem)]"loading="lazy"/>
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent className="fill-primary bg-primary text-white" arrowClassName="bg-primary fill-primary">
-                        Github
-                    </TooltipContent>
-                </Tooltip>
-            </div>
-        </div>
-    )
+        <ul className="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-lg">
+          {SOCIAL.map((item) => (
+            <li key={item.label}>
+              <a href={item.href} target="_blank" rel="noreferrer" className="link">
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={links.resume} download className="link">
+              Résumé (PDF)
+            </a>
+          </li>
+        </ul>
+
+        <p className="mt-16 text-sm text-ash-soft">
+          © {new Date().getFullYear()} Mohammed Aariz
+        </p>
+      </div>
+    </footer>
+  );
 }
 
 export default Footer;

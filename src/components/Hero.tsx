@@ -1,27 +1,42 @@
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import profileBanner from "../assets/profileedited.png";
+import portrait from "../assets/profileedited.png";
+import { links } from "../data";
 
-function Hero(){
-    return(
-        <div className="grid grid-cols-[auto_1fr] my-[clamp(10px,5.9vw,8rem)] pl-[clamp(1rem,2.25vw,4rem)] gap-9">
-            <div className="font-heading font-medium text-[clamp(1.25rem,4.5vw,10rem)] mt-9">Myself,<br/>
-                Mohammed Aariz
-                <div className="font-heading font-normal text-[clamp(0.625rem,3vw,6rem)]">Full-stack developer, F1 enthusiast<br/>And Human. Not AI. Human.</div>
-            </div>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                    <img src={profileBanner} alt="profile photo" className="md:hover:scale-105 transition duration-500 ease-in-out"/>
-                </TooltipTrigger>
-                <TooltipContent className="font-heading lg:text-3xl lg:bg-tooltip lg:px-3 lg:py-2 lg:text-white" arrowClassName="lg:bg-tooltip lg:fill-tooltip">
-                    <h1>Hi!</h1>
-                </TooltipContent>
-            </Tooltip>
+function Hero() {
+  return (
+    <section id="top" className="frame pb-20 pt-6 md:pb-28 md:pt-10">
+      <div className="hero">
+        <h1 className="hero-name">
+          <span>Mohammed</span>
+          <span>Aariz</span>
+        </h1>
+
+        <div className="hero-portrait-wrap mt-6 w-3/5 max-w-[23rem] justify-self-end md:mt-0 md:w-full">
+          <img
+            src={portrait}
+            alt="Portrait of Mohammed Aariz"
+            className="hero-portrait block w-full"
+            width={790}
+            height={985}
+          />
         </div>
-    )
+
+        <div className="hero-intro mt-8 max-w-xl md:mt-10">
+          <p className="font-text text-2xl leading-snug sm:text-[1.75rem]">
+            Full-stack developer and Formula 1 fan, based in the UAE. I build real-time, data-heavy
+            apps. Human, not AI.
+          </p>
+          <p className="mt-8 flex flex-wrap gap-3">
+            <a href="#work" className="button button-solid">
+              See my work
+            </a>
+            <a href={links.resume} download className="button button-outline">
+              Download résumé
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default Hero;

@@ -1,40 +1,39 @@
-import Button from "./Button";
 import logo from "../assets/logo.png";
-import sidebarToggle from "../assets/three-line-horizontal.png";
-import { useSidebar } from "@/context/SidebarContext";
+import { links } from "../data";
 
+const NAV = [
+  { href: "#work", label: "Work" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
+];
 
-
-function Navbar(){
-
-    const {setSidebarToggle} = useSidebar();
-
-    return(
-        <div className="grid grid-cols-2 p-2 items-center content-center justify-center w-full shadow-navbar
-        sm:grid-cols-[auto_1fr_auto] " id="home">
-            <div className="flex flex-row justify-self-start items-center cursor-pointer">
-                <img src={logo} alt="Logo" className="
-                w-[10vw] h-[7.5vw] lg:pl-[5px]"/>
-                <div className="text-[clamp(1rem,4.5vw,10rem)] font-nav-title text-center font-semibold">AARIZ</div>
-            </div>
-            <div className="hidden flex-row justify-center gap-[6vw]
-            sm:flex ">
-                <a href="#home" className="text-[clamp(0.625rem,2vw,1.5rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">home</a>
-                <a href="#work" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">work</a>
-                <a href="#aboutme" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">about me</a>
-                <a href="#contact" className="text-[clamp(0.625rem,2vw,2.25rem)] lg:text-nav-item font-heading font-medium cursor-pointer ">contact</a>
-            </div>
-            <div className="justify-self-end pr-2 items-center
-            flex gap-2">
-                <Button 
-                    variant="primary"
-                    content="Resume"
-                />
-                <img src={sidebarToggle} alt="sidebar toggle" className="sm:hidden cursor-pointer" width="20px" height="13px"
-                onClick={()=>setSidebarToggle(true)}/>
-            </div>
-        </div>
-    )
+function Navbar() {
+  return (
+    <header className="frame flex items-center justify-between py-5">
+      <a href="#top" className="flex items-center gap-2" aria-label="Mohammed Aariz, back to top">
+        <img src={logo} alt="" className="h-6 w-auto mix-blend-multiply" />
+        <span className="text-xl font-bold [font-variation-settings:'wdth'_125]">Aariz</span>
+      </a>
+      <nav aria-label="Main" className="flex items-center gap-5 sm:gap-8">
+        <ul className="flex items-center gap-5 text-base font-medium sm:gap-8">
+          {NAV.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} className="transition-colors hover:text-flag">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={links.resume}
+          download
+          className="button button-outline hidden !py-2.5 sm:inline-flex"
+        >
+          Resume
+        </a>
+      </nav>
+    </header>
+  );
 }
 
 export default Navbar;
