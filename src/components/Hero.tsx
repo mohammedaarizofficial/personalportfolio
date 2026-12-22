@@ -1,27 +1,42 @@
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+import Button from "./Button";
 import profileBanner from "../assets/profileedited.png";
 
-function Hero(){
-    return(
-        <div className="grid grid-cols-[auto_1fr] my-[clamp(10px,5.9vw,8rem)] pl-[clamp(1rem,2.25vw,4rem)] gap-9">
-            <div className="font-heading font-medium text-[clamp(1.25rem,4.5vw,10rem)] mt-9">Myself,<br/>
-                Mohammed Aariz
-                <div className="font-heading font-normal text-[clamp(0.625rem,3vw,6rem)]">Full-stack developer, F1 enthusiast<br/>And Human. Not AI. Human.</div>
+function Hero() {
+    return (
+        <section id="home" className="flex min-h-[calc(100svh-72px)] flex-col pb-[var(--space-2xl)] pt-[var(--space-lg)]">
+            <div className="container flex flex-1 flex-col gap-[var(--space-xl)]">
+                {/* The field: a blueprint well holding the portrait, cropped inside the photo's own ring */}
+                <div className="well blueprint relative min-h-[16rem] flex-1">
+                    <div
+                        data-slot="portrait"
+                        data-alt="Portrait of Mohammed Aariz"
+                        className="absolute inset-y-[var(--space-lg)] left-1/2 aspect-square -translate-x-1/2 rounded-pill"
+                    >
+                        <img
+                            src={profileBanner}
+                            alt="Portrait of Mohammed Aariz"
+                            fetchPriority="high"
+                            className="!absolute !inset-auto !left-[-46%] !top-[-10%] !h-auto !w-[150%] !max-w-none"
+                        />
+                    </div>
+                </div>
+
+                {/* The ledge: the head rests at the base */}
+                <div className="grid grid-cols-1 items-end gap-[var(--space-xl)] lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-[var(--gap-columns)]">
+                    <h1 className="max-w-[24ch] text-[length:var(--text-display)]">
+                        mohammed aariz <span className="verb">builds</span> <span className="whitespace-nowrap">full-stack</span> products
+                    </h1>
+                    <div className="flex flex-col gap-[var(--space-lg)]">
+                        <p className="lead text-ink-2">Full-stack developer and F1 enthusiast.</p>
+                        <div className="flex flex-wrap gap-3">
+                            <Button variant="primary" content="view work" href="#work" />
+                            <Button variant="secondary" content="contact" href="#contact" />
+                        </div>
+                    </div>
+                </div>
             </div>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                    <img src={profileBanner} alt="profile photo" className="md:hover:scale-105 transition duration-500 ease-in-out"/>
-                </TooltipTrigger>
-                <TooltipContent className="font-heading lg:text-3xl lg:bg-tooltip lg:px-3 lg:py-2 lg:text-white" arrowClassName="lg:bg-tooltip lg:fill-tooltip">
-                    <h1>Hi!</h1>
-                </TooltipContent>
-            </Tooltip>
-        </div>
-    )
+        </section>
+    );
 }
 
 export default Hero;

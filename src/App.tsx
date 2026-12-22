@@ -1,66 +1,81 @@
-import './App.css'
-import closeBtn from "../src/assets/circle-close.png";
-import { useSidebar } from './context/SidebarContext';
-import {lazy, Suspense} from "react";
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import { useEffect } from 'react';
+import "./App.css";
+import { X } from "lucide-react";
+import { useSidebar } from "./context/SidebarContext";
+import { lazy, Suspense, useEffect } from "react";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
 
 const Worksection = lazy(() => import("./components/Worksection"));
-const Aboutmesection = lazy(()=>import("./components/Aboutmesection"));
-const Footer = lazy(()=>import('./components/Footer'));
+const Aboutmesection = lazy(() => import("./components/Aboutmesection"));
+const Footer = lazy(() => import("./components/Footer"));
 
 function App() {
-  
-  const { sidebarToggle, setSidebarToggle} = useSidebar();
-  useEffect(() => {
-    if (sidebarToggle) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
+    const { sidebarToggle, setSidebarToggle } = useSidebar();
 
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [sidebarToggle]);
+    useEffect(() => {
+        document.body.style.overflow = sidebarToggle ? "hidden" : "";
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setSidebarToggle(false);
+        };
+        window.addEventListener("keydown", onKey);
+        return () => {
+            document.body.style.overflow = "";
+            window.removeEventListener("keydown", onKey);
+        };
+    }, [sidebarToggle, setSidebarToggle]);
 
-  return (
-    <div className="flex flex-col relative w-full" >
-        <Navbar />
+    return (
+        <div className="relative flex w-full flex-col">
+            <Navbar />
 
-        {/* Sidebar */}
+            {/* Mobile menu: clipped by its own fixed frame so the closed drawer never widens the page */}
+            <div className="pointer-events-none fixed inset-0 z-modal overflow-hidden md:hidden">
+                <div
+                    onClick={()=>setSidebarToggle(false)}
+                    className={`absolute inset-0 bg-paper/70 transition-opacity duration-[220ms] ${
+                        sidebarToggle ? "pointer-events-auto opacity-100" : "opacity-0"
+                    }`}
+                />
+                <aside
+                    aria-hidden={!sidebarToggle}
+                    inert={!sidebarToggle}
+                    className={`pointer-events-auto absolute right-0 top-0 flex h-dvh w-[min(86vw,22rem)] flex-col border-l border-rule bg-paper-2 p-6 transition-transform duration-[420ms] ease-out ${
+                        sidebarToggle ? "translate-x-0" : "translate-x-full"
+                    }`}
+                >
+                    <div className="flex justify-end">
+                        <button
+                            type="button"
+                            aria-label="Close menu"
+                            onClick={()=>setSidebarToggle(false)}
+                            className="inline-flex h-12 w-12 items-center justify-center rounded-pill text-ink transition-colors duration-[220ms] hover:bg-paper-3 active:bg-rule"
+                        >
+                            <X size={22} strokeWidth={1.5} aria-hidden="true" />
+                        </button>
+                    </div>
+                    <nav className="mt-6 flex flex-col" aria-label="Mobile">
+                        <a href="#home" onClick={()=>setSidebarToggle(false)} className="border-b border-rule py-5 font-display text-4xl leading-none no-underline lowercase transition-colors duration-[220ms] hover:text-accent">home</a>
+                        <a href="#work" onClick={()=>setSidebarToggle(false)} className="border-b border-rule py-5 font-display text-4xl leading-none no-underline lowercase transition-colors duration-[220ms] hover:text-accent">work</a>
+                        <a href="#aboutme" onClick={()=>setSidebarToggle(false)} className="border-b border-rule py-5 font-display text-4xl leading-none no-underline lowercase transition-colors duration-[220ms] hover:text-accent">about me</a>
+                        <a href="#contact" onClick={()=>setSidebarToggle(false)} className="border-b border-rule py-5 font-display text-4xl leading-none no-underline lowercase transition-colors duration-[220ms] hover:text-accent">contact</a>
+                    </nav>
+                </aside>
+            </div>
 
-        <div className={`
-          fixed inset-0
-          bg-black/20 backdrop-blur-sm transition-opacity duration-300 z-40
-          ${sidebarToggle?'opacity-100':'opacity-0 pointer-events-none'}`}/>
-        <div className={`grid grid-cols-[auto_1fr] z-50 bg-white w-auto gap-3 fixed top-[0px] right-[0px] p-4 h-dvh
-            ${sidebarToggle?'translate-x-0':'translate-x-full'} transition-transform duration-1000 ease-in-out
-            sm:hidden`}>
-              <div className="flex flex-col mt-9 gap-4">
-                <a href="#home" onClick={()=>setSidebarToggle(false)} className="text-sm-nav-item lg:text-nav-item font-heading font-medium cursor-pointer ">home</a>
-                <a href="#work" onClick={()=>setSidebarToggle(false)} className="text-sm-nav-item lg:text-nav-item font-heading font-medium cursor-pointer ">work</a>
-                <a href="#aboutme" onClick={()=>setSidebarToggle(false)} className="text-sm-nav-item lg:text-nav-item font-heading font-medium cursor-pointer ">about me</a>
-                <a href="#contact" onClick={()=>setSidebarToggle(false)} className="text-sm-nav-item lg:text-nav-item font-heading font-medium cursor-pointer ">contact</a>
-              </div> 
-              <div className="justify-start content-start">
-                <img src={closeBtn} alt="close" width="20px" height="20px" onClick={()=>setSidebarToggle(false)} className="cursor-pointer"/>
-              </div>
+            <main>
+                <Hero />
+                <Suspense>
+                    <Worksection />
+                </Suspense>
+                <Suspense>
+                    <Aboutmesection />
+                </Suspense>
+            </main>
+            <Suspense>
+                <Footer />
+            </Suspense>
         </div>
-
-        <Hero />
-      <Suspense>
-        <Worksection />
-      </Suspense>
-      <Suspense>
-        <Aboutmesection />
-      </Suspense>
-      <Suspense>
-        <Footer />
-      </Suspense>
-    </div>
-  )
+    );
 }
 
-export default App
+export default App;
